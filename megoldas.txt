@@ -1,0 +1,23 @@
+-- 2. feladat
+SELECT diakok.nev from diakok WHERE diakok.telepules = "Barnamalom";
+
+-- 3. feladat
+SELECT orak.datum, orak.terem, orak.orasorszam FROM orak WHERE orak.targy = "angol" ORDER BY orak.datum, orak.orasorszam;
+
+-- 4. feladat
+SELECT orak.csoport, orak.targy, orak.datum FROM orak WHERE orak.csoport LIKE "9%" AND (orak.targy = "matematika" OR orak.targy = "fizika") ORDER BY orak.targy
+
+-- 5. feladat
+SELECT diakok.telepules, COUNT(*) FROM diakok GROUP BY diakok.telepules ORDER BY COUNT(*) DESC;
+
+-- 6. feladat
+SELECT DISTINCT orak.targy FROM orak ORDER BY orak.targy;
+
+-- 7. feladat
+SELECT diakok.nev, diakok.email, diakok.telefon FROM diakok INNER JOIN kapcsolo ON kapcsolo.diakid = diakok.id INNER JOIN orak ON orak.id = kapcsolo.oraid WHERE orak.tanar = "Angol Anna" AND orak.datum = "2028.11.10";
+
+-- 8. feladat
+SELECT diakok.nev FROM diakok WHERE diakok.telepules = (SELECT diakok.telepules FROM diakok WHERE diakok.nev = "Majer Melinda") AND diakok.nev != "Majer Melinda"
+
+-- 9. feladat
+SELECT orak.datum, orak.orasorszam, orak.targy, orak.tanar, orak.ferohely - COUNT(*) AS szabad FROM diakok INNER JOIN kapcsolo ON diakok.id = kapcsolo.diakid INNER JOIN orak ON orak.id = kapcsolo.oraid GROUP BY orak.datum, orak.orasorszam, orak.targy, orak.tanar ORDER BY orak.ferohely - COUNT(*) DESC;
